@@ -55,25 +55,25 @@
 ## 🧠 技術原理
 
 - **地圖座標系統**  
-  以一維陣列儲存 20×20 GRID（0=空地、1=牆），用 `COORD` 結構儲存玩家地圖座標，用來進行牆壁碰撞檢測與地圖邏輯判斷:contentReference[oaicite:0]{index=0}。
+  以一維陣列儲存 20×20 GRID（0=空地、1=牆），用 `COORD` 結構儲存玩家地圖座標，用來進行牆壁碰撞檢測與地圖邏輯判斷。
 
 - **世界座標系統**  
-  每格 GRID 對應 32×32 像素，整體為 640×640 世界座標。探索模式中玩家的實際位置會以世界座標浮點值記錄，用來支援平滑移動:contentReference[oaicite:1]{index=1}。
+  每格 GRID 對應 32×32 像素，整體為 640×640 世界座標。探索模式中玩家的實際位置會以世界座標浮點值記錄，用來支援平滑移動。
 
 - **第一人稱移動**  
-  採用玩家視角方向向量，根據目前角度與 `tangent` 函式計算 `x` 與 `y` 移動分量，按下 **WASD** 時即更新世界座標位置，達成平滑第一人稱移動體驗:contentReference[oaicite:2]{index=2}:contentReference[oaicite:3]{index=3}。
+  採用玩家視角方向向量，根據目前角度與 `tangent` 函式計算 `x` 與 `y` 移動分量，按下 **WASD** 時即更新世界座標位置，達成平滑第一人稱移動體驗。
 
 - **碰撞偵測**  
-  每次移動時會先將世界座標換算為地圖座標，檢查目標格是否為牆（值為 1），若是則取消此次移動，避免穿牆:contentReference[oaicite:4]{index=4}:contentReference[oaicite:5]{index=5}。
+  每次移動時會先將世界座標換算為地圖座標，檢查目標格是否為牆（值為 1），若是則取消此次移動，避免穿牆。
 
 - **Ray Casting（射線投射）**  
-  以 Digital Differential Analyzer (DDA) 演算法從玩家位置沿視角方向射出多條射線，計算每條射線與牆壁的碰撞距離，再根據距離反比推算牆高，輸出至 `ScreenBuffer` 並更新至 Console 實現偽 3D 視覺:contentReference[oaicite:6]{index=6}:contentReference[oaicite:7]{index=7}。
+  以 Digital Differential Analyzer (DDA) 演算法從玩家位置沿視角方向射出多條射線，計算每條射線與牆壁的碰撞距離，再根據距離反比推算牆高，輸出至 `ScreenBuffer` 並更新至 Console 實現偽 3D 視覺。
 
 - **魚眼模擬**  
-  畫面預設開啟魚眼效果，會直接使用實際射線距離作為牆高；若關閉，則會以 `cos` 校正距離，避免畫面邊緣因視角夾角變形:contentReference[oaicite:8]{index=8}。
+  畫面預設開啟魚眼效果，會直接使用實際射線距離作為牆高；若關閉，則會以 `cos` 校正距離，避免畫面邊緣因視角夾角變形。
 
 - **光亮模擬（夜晚模式）**  
-  開啟夜晚模式時，射線距離越遠的牆壁字元會越暗；此外，垂直牆與水平牆會使用不同亮度字元繪製，以輔助玩家分辨牆角:contentReference[oaicite:9]{index=9}。
+  開啟夜晚模式時，射線距離越遠的牆壁字元會越暗；此外，垂直牆與水平牆會使用不同亮度字元繪製，以輔助玩家分辨牆角。
 
 
 ---
